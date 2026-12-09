@@ -10,4 +10,4 @@ Die WordPress-Installation (Kursserver) gibt es nicht mehr – diese Dateien sin
 - Danach committen und pushen – nach 1–2 Minuten ist die Seite online aktualisiert.
 
 Nicht löschen: CNAME (Domain) und .nojekyll.
-Shop, Warenkorb, Kasse und Mein Konto funktionieren ohne WordPress nicht.
+Der frühere WooCommerce-Shop wurde entfernt.
