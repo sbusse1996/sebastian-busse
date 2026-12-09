@@ -1,0 +1,710 @@
+@font-face {
+    font-family: 'Archivo';
+    font-weight: 700;
+    src: url('https://sebastian-busse.de/wp-content/uploads/projekte/fotograf/css/fonts/archivo.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Archivo';
+    font-weight: 800;
+    src: url('https://sebastian-busse.de/wp-content/uploads/projekte/fotograf/css/fonts/archivo.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Archivo';
+    font-weight: 900;
+    src: url('https://sebastian-busse.de/wp-content/uploads/projekte/fotograf/css/fonts/archivo.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Work Sans';
+    font-weight: 400;
+    src: url('https://sebastian-busse.de/wp-content/uploads/projekte/fotograf/css/fonts/work-sans.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Work Sans';
+    font-weight: 500;
+    src: url('https://sebastian-busse.de/wp-content/uploads/projekte/fotograf/css/fonts/work-sans.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Work Sans';
+    font-weight: 600;
+    src: url('https://sebastian-busse.de/wp-content/uploads/projekte/fotograf/css/fonts/work-sans.woff2') format('woff2');
+}
+
+*{
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+ }
+
+:root {
+    --schwarz: #1a1a1a;
+    --weiss: #faf8f5;
+    --sand: #c9a876;
+    --sand-dunkel: #a8875c;
+	--linie: #e7e1d8;
+    --header-dunkel: #0d0d0d;
+}
+
+body {
+    font-family: 'Work Sans', sans-serif;
+    color: var(--schwarz);
+    background: var(--weiss);
+    line-height: 1.6;
+}
+
+body.seite-dunkel {
+    background: var(--header-dunkel);
+    color: var(--weiss);
+}
+
+body.seite-dunkel footer {
+    color: var(--weiss);
+}
+
+header {
+    background: var(--header-dunkel);
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+header a {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+}
+
+.menu-label {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+nav {
+    width: 100%;
+}
+
+header img {
+    height: 130px;
+    width: auto;
+}
+
+body.seite-dunkel header img {
+    height: 170px;
+}
+
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+#hero {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+}
+
+#hero img {
+    width: 90%;
+    height: auto;
+    display: block;
+}
+
+#hero-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--weiss);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8), 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+#hero-text h2 {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+#hero-text .kicker {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+#hero-text .subtext {
+    max-width: 260px;
+    margin: 0 auto 14px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.btn-sand {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 10px 20px;
+    background: var(--sand);
+    color: var(--header-dunkel);
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-shadow: none;
+}
+
+.btn-sand:hover {
+    background: var(--sand-dunkel);
+}
+
+nav ul {
+    list-style: none;
+    display: none;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.menu-checkbox {
+    display: none;
+}
+
+.menu-label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.menu-label span {
+    width: 24px;
+    height: 2px;
+    background: var(--weiss);
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.menu-checkbox:checked ~ .menu-label span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-checkbox:checked ~ .menu-label span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-checkbox:checked ~ .menu-label span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+.menu-checkbox:checked ~ nav ul {
+    display: flex;
+}
+
+nav a {
+    color: var(--weiss);
+    text-decoration: none;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+nav a:hover {
+    color: var(--sand-dunkel);
+}
+
+footer {
+    text-align: center;
+    padding: 32px 20px;
+    border-top: 1px solid var(--linie);
+    font-size: 12px;
+    color: var(--schwarz);
+}
+
+footer p {
+    margin-bottom: 6px;
+}
+
+.seiten-inhalt {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.foto-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    text-align: left;
+    margin-bottom: 48px;
+}
+
+.foto-text img {
+    width: 100%;
+    max-width: 320px;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(1) contrast(1.05);
+}
+
+#philosophie-hero {
+    position: relative;
+    width: 100%;
+    height: 45vh;
+}
+
+#philosophie-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
+}
+
+#philosophie-hero h1 {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    color: var(--weiss);
+    font-family: 'Archivo', sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.text-seite {
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.text-seite p {
+    margin-bottom: 16px;
+}
+
+.text-seite h1 {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+}
+
+.text-seite h2 {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    margin-top: 32px;
+    margin-bottom: 8px;
+}
+
+.formular {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 24px;
+}
+
+.formular label {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 14px;
+}
+
+.formular input,
+.formular textarea {
+    font-family: 'Work Sans', sans-serif;
+    font-size: 15px;
+    padding: 10px;
+    border: 1px solid var(--linie);
+    border-radius: 2px;
+}
+
+.formular button {
+    margin-top: 20px;
+    align-self: flex-start;
+    border: none;
+    cursor: pointer;
+}
+
+.warenkorb-eintrag {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.warenkorb-eintrag img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+}
+
+.warenkorb-eintrag span {
+    flex: 1;
+}
+
+.warenkorb-entfernen {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--schwarz);
+}
+
+#warenkorb-bereich {
+    max-width: 500px;
+    margin: 48px auto 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--linie);
+}
+
+#warenkorb-bereich h2 {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+}
+
+.formular-erfolg {
+    display: none;
+    margin-top: 20px;
+    color: var(--sand-dunkel);
+    font-weight: 600;
+}
+
+#touren-uebersicht {
+    margin: 24px 0 48px;
+    padding: 20px;
+    background: var(--weiss);
+    border: 1px solid var(--linie);
+}
+
+#touren-uebersicht p {
+    margin-bottom: 6px;
+}
+
+.tour-ort {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--sand-dunkel);
+}
+
+.tour-termin {
+    font-size: 13px;
+    color: var(--schwarz);
+    opacity: 0.7;
+}
+
+.foto-text h1 {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+}
+
+.foto-text h2 {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    margin-top: 32px;
+    margin-bottom: 8px;
+}
+
+.vita-liste dt {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--sand-dunkel);
+    margin-top: 16px;
+}
+
+.vita-liste dd {
+    margin: 4px 0 0;
+}
+
+.kunden-liste {
+    list-style: none;
+}
+
+.kunden-liste li {
+    margin-bottom: 8px;
+}
+
+#galerie-uebersicht {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 32px;
+}
+
+.galerie-kachel {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.galerie-kachel img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.galerie-kachel h2 {
+    margin-top: 12px;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.galerie-reiter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0 10px;
+}
+
+.galerie-reiter a {
+    padding: 8px 18px;
+    border: 1px solid var(--linie);
+    border-radius: 20px;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--schwarz);
+    text-decoration: none;
+}
+
+.galerie-reiter a.aktiv {
+    background: var(--sand);
+    border-color: var(--sand);
+    color: var(--header-dunkel);
+}
+
+#galerie-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.galerie-bild {
+    display: block;
+    width: calc(50% - 8px);
+}
+
+.galerie-bild img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+}
+
+.galerie-bildtext {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #666;
+}
+
+#lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(13, 13, 13, 0.9);
+    z-index: 10;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+}
+
+#lightbox.aktiv {
+    display: flex;
+}
+
+#lightbox-bild-bereich {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+}
+
+#lightbox-bild-bereich button {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: rgba(13, 13, 13, 0.6);
+    border: none;
+    border-radius: 50%;
+    color: var(--weiss);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+#lightbox-bild {
+    max-width: calc(100vw - 130px);
+    max-height: 60vh;
+    display: block;
+}
+
+#lightbox-schliessen {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: var(--weiss);
+    font-size: 32px;
+    cursor: pointer;
+}
+
+#lightbox-info-toggle {
+    margin-top: 16px;
+    background: none;
+    border: 1px solid var(--weiss);
+    color: var(--weiss);
+    padding: 8px 20px;
+    font-family: 'Archivo', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+#lightbox-infotext {
+    display: none;
+    max-width: 500px;
+    margin-top: 16px;
+    color: var(--weiss);
+}
+
+@media (min-width: 768px) {
+    nav ul {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 32px;
+    }
+
+    nav {
+        width: auto;
+    }
+
+    header {
+        padding: 20px 40px;
+    }
+
+    header a {
+        display: block;
+        width: fit-content;
+        margin: 0;
+    }
+
+    .menu-label {
+        display: none;
+    }
+
+    .btn-sand {
+        margin-top: 24px;
+        padding: 14px 32px;
+        font-size: 13px;
+    }
+
+    #hero-text h2 {
+        font-size: 32px;
+        letter-spacing: 1px;
+        margin-bottom: 20px;
+    }
+
+    #hero-text .kicker {
+        font-size: 13px;
+        letter-spacing: 3px;
+        margin-bottom: 18px;
+    }
+
+    #hero-text .subtext {
+        max-width: 480px;
+        margin: 0 auto 24px;
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    #galerie-uebersicht {
+        flex-direction: row;
+    }
+
+    .galerie-kachel {
+        flex: 1;
+    }
+
+    .galerie-bild {
+        width: calc(25% - 12px);
+    }
+
+    .foto-text {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 48px;
+    }
+
+    .foto-text img {
+        flex-shrink: 0;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    nav {
+        margin: 0 auto;
+    }
+}
